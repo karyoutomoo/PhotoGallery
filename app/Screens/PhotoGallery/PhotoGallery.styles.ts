@@ -13,4 +13,9 @@ export const styles = StyleSheet.create({
     textAlign: "center",
     marginVertical: 10,
   },
+  footer: {
+    paddingVertical: 20,
+    borderTopWidth: 1,
+    borderTopColor: '#ccc',
+  }
 });
