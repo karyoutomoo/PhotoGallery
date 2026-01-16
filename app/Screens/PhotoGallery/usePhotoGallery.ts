@@ -47,16 +47,21 @@ const usePhotoGallery = () => {
   }, []);
 
   useEffect(() => {
+  const runInitialFetch = async () => {
     if (isInitialFetchRef.current) {
       setLoading(true);
-      fetchPhotos(DEFAULT_PAGE, DEFAULT_LIMIT);
+      await fetchPhotos(DEFAULT_PAGE, DEFAULT_LIMIT);
       setLoading(false);
       isInitialFetchRef.current = false;
     }
-  }, [page, fetchPhotos]);
+  };
+
+  runInitialFetch();
+}, [page, fetchPhotos]);
 
   useEffect(() => {
-    if (!isInitialFetchRef.current && page !== DEFAULT_PAGE) {
+    const isLoadMore = !isInitialFetchRef.current && page !== DEFAULT_PAGE;
+    if (isLoadMore) {
       fetchPhotos(page, DEFAULT_LIMIT);
     }
   }, [page, fetchPhotos]);
