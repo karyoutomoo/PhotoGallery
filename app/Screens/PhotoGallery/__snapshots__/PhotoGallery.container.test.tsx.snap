@@ -1,0 +1,19 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`PhotoGalleryContainer snapshot renders correctly with mocked hook data 1`] = `
+<PhotoGalleryComponent
+  error={null}
+  loadMore={[MockFunction]}
+  loading={false}
+  photos={
+    [
+      {
+        "author": "Author 1",
+        "download_url": "url1",
+        "id": "1",
+      },
+    ]
+  }
+  refetch={[MockFunction]}
+/>
+`;

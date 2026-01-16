@@ -1,4 +1,3 @@
-// ImageItem.component.tsx
 import React, { useState } from "react";
 import { View, Image, TouchableOpacity, NativeModules } from "react-native";
 
@@ -11,7 +10,7 @@ import { styles } from "./ImageItem.styles";
 
 const { ToastModule } = NativeModules;
 
-const onFavoritePress = (setLiked: React.Dispatch<React.SetStateAction<boolean>>, author: string) => () => {
+export const onFavoritePress = (setLiked: React.Dispatch<React.SetStateAction<boolean>>, author: string) => () => {
   setLiked((prev) => { 
     const next = !prev; 
     

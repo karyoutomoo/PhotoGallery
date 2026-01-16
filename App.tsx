@@ -26,7 +26,7 @@ const AppContent = () => {
   const insets = useSafeAreaInsets();
 
   return (
-    <View style={styles(insets)}>
+    <View testID={"PhotoGallery"} style={styles(insets)}>
       <PhotoGallery />
     </View>
   );

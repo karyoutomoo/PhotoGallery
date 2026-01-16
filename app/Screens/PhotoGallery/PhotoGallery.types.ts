@@ -9,4 +9,5 @@ export interface PhotoGalleryProps {
     loading: boolean; 
     error: string | null; 
     loadMore: () => void; 
+    refetch: () => void;
 }

@@ -1,13 +1,14 @@
-/**
- * @format
- */
+import React from "react";
+import { render } from "@testing-library/react-native";
 
-import React from 'react';
-import ReactTestRenderer from 'react-test-renderer';
-import App from '../App';
+import App from "../App";
 
-test('renders correctly', async () => {
-  await ReactTestRenderer.act(() => {
-    ReactTestRenderer.create(<App />);
+jest.mock("../app/Screens/PhotoGallery", () => "PhotoGallery");
+
+describe("App snapshot", () => {
+  it("matches snapshot for PhotoGallery container", () => {
+    const { toJSON } = render(<App />); 
+    
+    expect(toJSON()).toMatchSnapshot();
   });
 });

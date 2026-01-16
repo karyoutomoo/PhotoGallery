@@ -8,7 +8,7 @@ import { DEFAULT_WIDTH, DEFAULT_HEIGHT } from "../Constants";
  */
 export const resizeImage = (uri: string): string => {
   const match = uri.match(/(https:\/\/picsum\.photos\/id\/\d+)\/\d+\/\d+/);
-  if (!match) return uri; // fallback if URL doesn't match expected pattern
+  if (!match) return uri;
 
   const baseUrl = match[1];
   return `${baseUrl}/${DEFAULT_WIDTH}/${DEFAULT_HEIGHT}`;
